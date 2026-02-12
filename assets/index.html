@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identificador de Bandeira de Cartão</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💳 Identificador de Cartão</h1>
+        <p class="subtitle">Descubra a bandeira do cartão</p>
+
+        <div class="form-group">
+            <label for="numeroCartao">Número do Cartão</label>
+            <input 
+                type="text" 
+                id="numeroCartao" 
+                placeholder="Digite os 16 dígitos..."
+                maxlength="25"
+            >
+        </div>
+
+        <button onclick="verificarCartao()">Identificar Bandeira</button>
+
+        <div id="resultado" class="resultado"></div>
+
+        <div class="bandeiras-info">
+            <div class="bandeiras-titulo">🏦 Bandeiras Suportadas:</div>
+            <div class="bandeiras-lista">
+                <div class="bandeira-item">💳 Visa</div>
+                <div class="bandeira-item">💳 Mastercard</div>
+                <div class="bandeira-item">💳 American Express</div>
+                <div class="bandeira-item">💳 Diners Club</div>
+                <div class="bandeira-item">💳 Discover</div>
+                <div class="bandeira-item">💳 Enroute</div>
+                <div class="bandeira-item">💳 JCB</div>
+                <div class="bandeira-item">💳 Voyager</div>
+                <div class="bandeira-item">💳 Hipercard</div>
+                <div class="bandeira-item">💳 Aura</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script>
+        // Função para verificar o cartão
+        function verificarCartao() {
+            const input = document.getElementById('numeroCartao');
+            const numero = input.value.trim();
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (!numero) {
+                exibirErro('Por favor, insira um número de cartão');
+                return;
+            }
+
+            const resultado = identificarBandeira(numero);
+
+            if (resultado.valido) {
+                const cartaoFormatado = formatarCartao(numero);
+                exibirSucesso(
+                    resultado.bandeira,
+                    `Cartão: ${cartaoFormatado}`,
+                    `${numero.replace(/[\s-]/g, '').length} dígitos`
+                );
+            } else {
+                exibirErro(resultado.mensagem);
+            }
+        }
+
+        // Exibir resultado de sucesso
+        function exibirSucesso(titulo, detalhes1, detalhes2) {
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.className = 'resultado sucesso show';
+            resultadoDiv.innerHTML = `
+                <div class="resultado-titulo">✅ ${titulo}</div>
+                <div class="resultado-detalhes">${detalhes1}</div>
+                <div class="resultado-detalhes">${detalhes2}</div>
+            `;
+        }
+
+        // Exibir resultado de erro
+        function exibirErro(mensagem) {
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.className = 'resultado erro show';
+            resultadoDiv.innerHTML = `
+                <div class="resultado-titulo">❌ ${mensagem}</div>
+            `;
+        }
+
+        // Permitir buscar ao pressionar Enter
+        document.getElementById('numeroCartao').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verificarCartao();
+            }
+        });
+    </script>
+</body>
+</html>
